@@ -1,5 +1,7 @@
 import { forwardRef, useImperativeHandle, useMemo, useState } from "react";
 
+// Типы и интерфейсы
+
 export type ParamType = 'string';
 
 export interface Param {
@@ -38,6 +40,9 @@ interface ParamFieldProps {
   onChange: (value: string) => void;
 };
 
+
+// Компонент поля
+
 const StringField: React.FC<FieldProps> = ({ value, onChange }) => (
   <input
     data-testid="string-input"
@@ -48,10 +53,13 @@ const StringField: React.FC<FieldProps> = ({ value, onChange }) => (
   />
 );
 
+// Набор полей на случай, если надо будет добавить ещё какое-то, кроме текстового
+
 const fieldRenderers: Record<ParamType, React.FC<FieldProps>> = {
   string: StringField
 };
 
+// Обертка для поля
 
 const ParamField: React.FC<ParamFieldProps> = ({
   param,
@@ -67,6 +75,8 @@ const ParamField: React.FC<ParamFieldProps> = ({
     </label>
   );
 };
+
+// Основной компонент
 
 export const ModelEditor = forwardRef<ModelEditorRef, ModelEditorProps>(
   ({ params, model }, ref) => {
@@ -109,7 +119,6 @@ export const ModelEditor = forwardRef<ModelEditorRef, ModelEditorProps>(
           ))}
         </div>
       </div>
-
     );
   }
 );
